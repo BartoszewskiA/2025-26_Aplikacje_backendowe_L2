@@ -1,7 +1,20 @@
-{    "uzytkownicy":
-    [
-        {"nazwa" : "AAA", "haslo" : "f6e0a1e2ac41945a9aa7ff8a8aaa0cebc12a3bcc981a929ad5cf810a090e11ae"},
-        {"nazwa" : "BBB", "haslo" : "222"},
-        {"nazwa" : "CCC", "haslo" : "333"}
+{
+    "uzytkownicy": [
+        {
+            "nazwa": "Kowalski",
+            "haslo": "$2y$10$cd6GAS6mE8n8oUSk2FZZNuhDtU75PY9YzjlAwB5FRUgvdAM4aPP\/W"
+        },
+        {
+            "nazwa": "Nowak",
+            "haslo": "$2y$10$iqdIYqMuy0m7lwNvh.ER9O5XzsWG..xA7BWdzlEqeBzXuOwOWM0wC"
+        },
+        {
+            "nazwa": "AAA",
+            "haslo": "$2y$10$b13Gaz4Bm9bR.GEoUMJKV.hfWA69uNLiNfafrjGP\/8NNHcECx.BQa"
+        },
+        {
+            "nazwa": "BBB",
+            "haslo": "$2y$10$pdiVC5JFVdTp2BuQCWLCUeNmSn1czZx45zpc2GjRkb.8vFlq44nki"
+        }
     ]
 }

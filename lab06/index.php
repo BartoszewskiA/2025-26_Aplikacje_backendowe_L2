@@ -28,8 +28,39 @@ if (isset($_POST['user']) && isset($_POST['pass'])) {
 
 <body>
     <?php
-    // echo crc32("111");
-    // echo hash("sha256","111");
+    $url = 'users.json';
+    if(isset($_POST['user']) && isset($_POST['pass']) &&
+    !empty($_POST['user']) && !empty($_POST['pass']))
+    {
+        $user = $_POST['user'];
+        $pass = $_POST['pass'];
+        if(file_exists($url))
+        {
+            $users_json = file_get_contents("users.json");
+            $users_array = json_decode($users_json, true);
+            //    echo "<pre>";
+            //    echo print_r($users_array['uzytkownicy']);
+            //    echo "</pre>";
+            foreach($users_array['uzytkownicy'] as $uzytkownik)
+            {
+                if($uzytkownik['nazwa']==$user && 
+                $uzytkownik['haslo'] == hash("sha256", $pass))
+                {
+                    $_SESSION['user'] = $user;
+                    break;
+                }
+                    
+            }
+        }
+    } else
+    {
+        echo "<p>Pola Użytkownio i Hasło muszą być wypełnione</p><br>";
+    }
+    ?>
+
+
+
+    <?php
     if (!isset($_SESSION['user'])) {
         echo '<form action="" method="post">';
         echo '<input type="text" name="user" require /placeholder="Nazwa użytkownika"/>';
@@ -38,6 +69,11 @@ if (isset($_POST['user']) && isset($_POST['pass'])) {
         echo '<br><br>';
         echo '<input type="submit" value="Zaloguj się"/>';
         echo '</form>';
+        echo "<br>";
+        echo '<form action="panel_rejestracji.php" method="post">';
+        echo '<input type="hidden" name="rejestracja">';
+        echo '<input type="submit" value="Zarejestruj się">';
+        echo '</form> ';
     } else {
         echo "Witaj, " . $_SESSION['user'] . "! <br>";
         echo "<br><br>";
@@ -45,7 +81,6 @@ if (isset($_POST['user']) && isset($_POST['pass'])) {
         echo '<input type="hidden" name="wyloguj" value="yes"/>';
         echo '<input type="submit" value="Wyloguj się"/>';
         echo '</form>';
-
     }
     ?>
 </body>
